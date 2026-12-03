@@ -83,7 +83,7 @@ const faq: FaqItem[] = [
     q: "Is there a free Kyushu travel discount API for AI agents?",
     a: isGithubPages
       ? API_PAUSED_NOTE
-      : `Yes. Free, no key, CORS open: GET ${PUBLIC_URL}/api/discount?prefecture=kumamoto&product=lodging&nights=2&totalPriceJPY=60000&travelers=2&checkIn=2026-11-20 returns the discount, price to pay, cap, eligibility verdict and next sales opening. Full rules and upcoming openings at ${PUBLIC_URL}/api/rules, OpenAPI at ${PUBLIC_URL}/openapi.json, and the kyushu_travel_discount_check tool on https://free-agent-tools.vercel.app/mcp.`,
+      : `Yes. Free, no key, CORS open: GET ${PUBLIC_URL}/api/discount?prefecture=kumamoto&product=lodging&nights=2&totalPriceJPY=60000&travelers=2&checkIn=2026-11-20 returns the discount, price to pay, cap, eligibility verdict and next sales opening. Full rules and upcoming openings at ${PUBLIC_URL}/api/rules, OpenAPI at ${PUBLIC_URL}/openapi.json, and the kyushu_travel_discount_check tool. Agent API: coming back soon.`,
   },
 ];
 
@@ -226,11 +226,7 @@ export default function HomePage() {
             <code className="rounded bg-panel px-1.5 py-0.5 font-mono text-xs text-foreground">GET {PUBLIC_URL}/api/discount?prefecture=kumamoto&amp;nights=2&amp;totalPriceJPY=60000&amp;travelers=2&amp;checkIn=2026-11-20</code> or POST JSON. Also{" "}
             <a className="underline underline-offset-2 hover:text-foreground" href="/api/rules">/api/rules</a>,{" "}
             <a className="underline underline-offset-2 hover:text-foreground" href="/openapi.json">/openapi.json</a>,{" "}
-            <a className="underline underline-offset-2 hover:text-foreground" href="/llms.txt">/llms.txt</a>, and the MCP tool on{" "}
-            <a className="underline underline-offset-2 hover:text-foreground" href="https://free-agent-tools.vercel.app/" target="_blank" rel="noopener noreferrer">
-              free-agent-tools
-            </a>
-            .
+            <a className="underline underline-offset-2 hover:text-foreground" href="/llms.txt">/llms.txt</a>. Agent API: coming back soon.
           </p>
         )}
         <p className="mt-3 text-xs text-muted">

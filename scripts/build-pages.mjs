@@ -7,7 +7,8 @@
  *
  * Sibling tool repos (same shape, different package name):
  * 1. Copy scripts/build-pages.mjs, scripts/check-static-links.mjs,
- *    lib/hosting.ts, and .github/workflows/pages.yml unchanged.
+ *    scripts/rewrite-sibling-links.mjs, lib/hosting.ts, and
+ *    .github/workflows/pages.yml. See docs/pages-sibling-links.md.
  * 2. package.json "name" must match the GitHub repo name. Add
  *    "build:pages": "node scripts/build-pages.mjs".
  * 3. In next.config.ts, when GITHUB_PAGES=1 set output:"export",
@@ -22,8 +23,11 @@
  *    Prefix raw <a href="/..."> with withBasePath (next/link already
  *    applies basePath). Keep sitemap/robots/metadataBase on
  *    NEXT_PUBLIC_SITE_URL for the Pages build only.
- * 7. npm run build:pages must pass the link check. In GitHub:
- *    Settings → Pages → Source: GitHub Actions.
+ * 7. npm run build:pages must pass the link check. The export pass
+ *    rewrites leftover https://<name>.vercel.app links to GitHub Pages
+ *    (free-agent-tools becomes text). The link check fails if any
+ *    vercel.app string remains. Other akiba-labs.github.io/<project>/
+ *    URLs are external. In GitHub: Settings → Pages → Source: GitHub Actions.
  * 8. Do not delete the server routes. npm run build / Vercel stays as-is.
  */
 import { spawnSync } from "node:child_process";
@@ -179,6 +183,14 @@ try {
   if (code === 0) {
     writeNojekyll();
     annotateLlms();
+    const rewritten = spawnSync(process.execPath, [join(root, "scripts", "rewrite-sibling-links.mjs"), join(root, "out")], {
+      cwd: root,
+      stdio: "inherit",
+    });
+    if (rewritten.error) throw rewritten.error;
+    code = rewritten.status ?? 1;
+  }
+  if (code === 0) {
     const checked = spawnSync(
       process.execPath,
       [

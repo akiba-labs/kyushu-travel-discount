@@ -6,7 +6,7 @@ Free, unofficial calculator for Japan's **Kyushu Fukko Ouenwari** travel discoun
 - Calculator (GitHub Pages): https://akiba-labs.github.io/kyushu-travel-discount/
 - API: `GET/POST /api/discount`, `GET /api/rules`
 - Agent docs: `/llms.txt`, `/openapi.json`, `/.well-known/ai-plugin.json`
-- MCP tool: `kyushu_travel_discount_check` on https://free-agent-tools.vercel.app/mcp
+- MCP tool: `kyushu_travel_discount_check`. Agent API: coming back soon
 
 **Educational estimate, not an official calculator.** Budgets run out without notice; the checkout price is final.
 

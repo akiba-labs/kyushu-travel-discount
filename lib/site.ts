@@ -8,38 +8,45 @@ export const DISCLAIMER_SHORT = "Educational estimate, not an official calculato
 export const HONESTY =
   "Rules as of 2026-10-13 from the Japan Tourism Agency (観光庁) and the seven prefecture campaign sites. Not affiliated with any government body, travel agency or booking site.";
 
+/** Live on GitHub Pages under the repo name. Not linked while the Vercel account returns 402. */
+function pagesTool(name: string, label: string): { href: string; label: string } {
+  return { href: `https://akiba-labs.github.io/${name}/`, label };
+}
+
 export const SIBLING_TOOLS = [
-  { href: "https://japan-trip-brain.vercel.app", label: "Japan Trip Brain" },
-  { href: "https://hotel-ota-calculator.vercel.app", label: "Hotel OTA Calculator" },
-  { href: "https://house-rules-check.vercel.app", label: "House Rules Check" },
-  { href: "https://japan-mynumber-card-check.vercel.app", label: "Japan My Number Card Check" },
-  { href: "https://japan-hsp-points.vercel.app", label: "Japan HSP Points Calculator" },
-  { href: "https://japan-pet-quarantine.vercel.app", label: "Japan Pet Quarantine Check" },
-  { href: "https://japan-leaving-tax.vercel.app", label: "Japan Leaving Tax Check" },
-  { href: "https://japan-disaster-prep.vercel.app", label: "Japan Disaster Prep Check" },
-  { href: "https://japan-lost-item.vercel.app", label: "Japan Lost Item Check" },
-  { href: "https://japan-medical-cost-cap.vercel.app", label: "Japan High-Cost Medical Expense Check" },
-  { href: "https://japan-job-loss.vercel.app", label: "Japan Job Loss Check" },
-  { href: "https://japan-visa-renewal.vercel.app", label: "Japan Visa Renewal Window Check" },
-  { href: "https://japan-jlpt-check.vercel.app", label: "Japan JLPT Level Check" },
-  { href: "https://japan-graduate-visa.vercel.app", label: "Japan Graduate Visa Check" },
-  { href: "https://japan-tax-free-refund.vercel.app", label: "Japan Tax-Free Refund" },
-  { href: "https://japan-luggage.vercel.app", label: "Japan Luggage Check" },
-  { href: "https://japan-visa-fee.vercel.app", label: "Japan Visa Fee Calculator" },
-  { href: "https://japan-customs-allowance.vercel.app", label: "Japan Customs Allowance" },
-  { href: "https://japan-tb-screening.vercel.app", label: "Japan TB Screening (JPETS)" },
-  { href: "https://japan-dual-pricing.vercel.app", label: "Japan Dual Pricing" },
-  { href: "https://japan-alert-decoder.vercel.app", label: "Japan Alert Decoder" },
-  { href: "https://japan-pr-check.vercel.app", label: "Japan PR Guideline Check" },
-  { href: "https://japan-intl-postage.vercel.app", label: "Japan International Postage 2027" },
-  { href: "https://japan-reentry-check.vercel.app", label: "Japan Re-entry Deadline Check" },
-  { href: "https://japan-overseas-dependents.vercel.app", label: "Japan Overseas Dependents Check" },
-  { href: "https://japan-parttime-check.vercel.app", label: "Japan Part-time Work Check" },
-  { href: "https://japan-driving-check.vercel.app", label: "Japan Driving Check" },
-  { href: "https://pitch-roast.vercel.app", label: "Pitch Roast" },
-  { href: "https://saas-bill-cutter.vercel.app", label: "SaaS Bill Cutter" },
-  { href: "https://free-agent-tools.vercel.app", label: "Free Agent Tools MCP" },
-] as const;
+  pagesTool("japan-trip-brain", "Japan Trip Brain"),
+  pagesTool("hotel-ota-calculator", "Hotel OTA Calculator"),
+  pagesTool("house-rules-check", "House Rules Check"),
+  pagesTool("japan-mynumber-card-check", "Japan My Number Card Check"),
+  pagesTool("japan-hsp-points", "Japan HSP Points Calculator"),
+  pagesTool("japan-pet-quarantine", "Japan Pet Quarantine Check"),
+  pagesTool("japan-leaving-tax", "Japan Leaving Tax Check"),
+  pagesTool("japan-disaster-prep", "Japan Disaster Prep Check"),
+  pagesTool("japan-lost-item", "Japan Lost Item Check"),
+  pagesTool("japan-medical-cost-cap", "Japan High-Cost Medical Expense Check"),
+  pagesTool("japan-job-loss", "Japan Job Loss Check"),
+  pagesTool("japan-visa-renewal", "Japan Visa Renewal Window Check"),
+  pagesTool("japan-jlpt-check", "Japan JLPT Level Check"),
+  pagesTool("japan-graduate-visa", "Japan Graduate Visa Check"),
+  pagesTool("japan-tax-free-refund", "Japan Tax-Free Refund"),
+  pagesTool("japan-luggage", "Japan Luggage Check"),
+  pagesTool("japan-visa-fee", "Japan Visa Fee Calculator"),
+  pagesTool("japan-customs-allowance", "Japan Customs Allowance"),
+  pagesTool("japan-tb-screening", "Japan TB Screening (JPETS)"),
+  pagesTool("japan-dual-pricing", "Japan Dual Pricing"),
+  pagesTool("japan-alert-decoder", "Japan Alert Decoder"),
+  pagesTool("japan-pr-check", "Japan PR Guideline Check"),
+  pagesTool("japan-intl-postage", "Japan International Postage 2027"),
+  pagesTool("japan-reentry-check", "Japan Re-entry Deadline Check"),
+  pagesTool("japan-overseas-dependents", "Japan Overseas Dependents Check"),
+  pagesTool("japan-parttime-check", "Japan Part-time Work Check"),
+  pagesTool("japan-driving-check", "Japan Driving Check"),
+  pagesTool("pitch-roast", "Pitch Roast"),
+  pagesTool("saas-bill-cutter", "SaaS Bill Cutter"),
+];
+
+/** free-agent-tools has no GitHub Pages site. Render as text, never as a link. */
+export const AGENT_API_NOTE = "Agent API: coming back soon";
 
 export function getSiteUrl(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim();

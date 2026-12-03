@@ -217,7 +217,7 @@ export function openapiDoc(info: { title: string; description: string; version?:
     info: {
       title: info.title,
       version: info.version ?? "1.0.0",
-      description: `${info.description}\n\nFree, no API key, CORS open. Fair use: about ${RATE_LIMIT} requests per minute per IP. Also available as MCP tools at https://free-agent-tools.vercel.app/mcp`,
+      description: `${info.description}\n\nFree, no API key, CORS open. Fair use: about ${RATE_LIMIT} requests per minute per IP. Also available as MCP tools. Agent API: coming back soon.`,
     },
     servers: [{ url: base }],
     paths,

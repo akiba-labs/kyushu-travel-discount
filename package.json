@@ -10,7 +10,7 @@
     "build:pages": "node scripts/build-pages.mjs",
     "start": "next start",
     "lint": "eslint",
-    "test": "node --import tsx --test lib/discount.test.ts lib/api.test.ts lib/share.test.ts lib/mobile.test.ts lib/hosting.test.ts"
+    "test": "node --import tsx --test lib/discount.test.ts lib/api.test.ts lib/share.test.ts lib/mobile.test.ts lib/hosting.test.ts scripts/rewrite-sibling-links.test.mjs scripts/check-static-links.test.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
