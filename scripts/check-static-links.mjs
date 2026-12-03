@@ -1,8 +1,10 @@
 /**
  * Fail if the static export links to a missing page or asset,
- * or if an internal URL is missing the GitHub Pages basePath.
+ * if an internal URL is missing the GitHub Pages basePath,
+ * or if any *.vercel.app link remains.
+ * Other https://<owner>.github.io/<project>/ URLs are external.
  *
- *   node scripts/check-static-links.mjs out --base /japan-visa-fee --site https://akiba-labs.github.io/japan-visa-fee
+ *   node scripts/check-static-links.mjs out --base /kyushu-travel-discount --site https://akiba-labs.github.io/kyushu-travel-discount
  */
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { isAbsolute, join, relative, sep } from "node:path";
@@ -89,11 +91,9 @@ function classify(raw, fromPath) {
     return { error: `unparseable URL ${raw}` };
   }
   if (url.protocol !== "http:" && url.protocol !== "https:") return null;
-  const internal = url.host === "pages.local" || url.host === siteUrl.host;
-  if (!internal) return null;
-  if (url.host === siteUrl.host && url.pathname !== base && !url.pathname.startsWith(`${base}/`)) {
-    return { error: `same-host link outside project path: ${value}` };
-  }
+  if (url.host !== "pages.local" && url.host !== siteUrl.host) return null;
+  // Other akiba-labs.github.io/<project>/ sites share this host and are external.
+  if (url.host === siteUrl.host && url.pathname !== base && !url.pathname.startsWith(`${base}/`)) return null;
   return { pathname: url.pathname };
 }
 
@@ -182,10 +182,17 @@ const canonicalHref = attrs(canonical).href || "";
 if (!canonicalHref.startsWith(`${site}/`) && canonicalHref !== site) {
   failures.push(`homepage canonical is ${canonicalHref || "missing"}; expected ${site}/`);
 }
-if (home.includes("vercel.app") && /href=["'][^"']*vercel\.app/.test(home)) {
-  // Sibling tools and external docs may link to vercel.app. Only this app's API paths are dead.
-}
 if (!home.includes(`${base}/_next/`)) failures.push(`homepage assets are not prefixed with ${base}/_next/`);
+
+const vercelNeedle = Buffer.from("vercel.app");
+function findVercelApp(dir) {
+  for (const name of readdirSync(dir)) {
+    const abs = join(dir, name);
+    if (statSync(abs).isDirectory()) findVercelApp(abs);
+    else if (readFileSync(abs).includes(vercelNeedle)) failures.push(`vercel.app link remains in ${relative(outDir, abs)}`);
+  }
+}
+findVercelApp(outDir);
 
 const sitemapPath = join(outDir, "sitemap.xml");
 const robotsPath = join(outDir, "robots.txt");

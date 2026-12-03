@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { API_PAUSED_NOTE, isGithubPages } from "@/lib/hosting";
-import { DISCLAIMER_SHORT, HONESTY, SIBLING_TOOLS } from "@/lib/site";
+import { AGENT_API_NOTE, DISCLAIMER_SHORT, HONESTY, SIBLING_TOOLS } from "@/lib/site";
 
 const links = [
   { href: "/", label: "Calculator" },
@@ -31,6 +31,7 @@ export function SiteFooter() {
               {tool.label}
             </a>
           ))}
+          <span>{AGENT_API_NOTE}</span>
         </div>
         <p className="font-mono text-xs tracking-wide text-muted/80">No login. No personal data. Not affiliated with the Japan Tourism Agency, any prefecture or seller.</p>
       </div>
